@@ -1,0 +1,81 @@
+Role: You are a Principal Software Architect specializing in Next.js 15 and the latest Google AI capabilities (Gemini 2.0/1.5 Pro).
+
+Objective: Build a robust "Chat with PDF" RAG application. Key Requirement: Do NOT use a custom vector database (like Pinecone) and do NOT use standard "Long Context" caching. Instead, you must use Google's managed "File Search" Tool. This feature abstracts vector storage, chunking, and retrieval completely.
+
+Tech Stack:
+
+Frontend: Next.js 15 (App Router), Tailwind CSS, Lucide React (icons), Framer Motion (for chat polish).
+
+AI SDK: google-genai (The newest Node.js SDK, not @google/generative-ai).
+
+Model: gemini-1.5-pro-002 (or gemini-2.0-flash-exp if available).
+
+State Management: useChat hook from Vercel AI SDK (optional, but preferred for streaming) OR standard React state.
+
+Architecture & Flow:
+
+Ingestion (The "Simplify Vector DB" step):
+
+User uploads a PDF.
+
+Server Action uploads file to GoogleAIFileManager.
+
+Crucial: Wait for the file to process (polling state).
+
+Create a specialized tool config in the Gemini call that references this file. Note: If using the File Search API specifically, ensure we create a temporary "Chat Session" grounded with this file.
+
+RAG Inference:
+
+When the user asks a question, use the generateContent method with the File Search Tool enabled.
+
+Google will automatically:
+
+Search the document vectors.
+
+Retrieve relevant chunks.
+
+Answer grounded in the data.
+
+Provide citations (annotations) indicating where the answer was found.
+
+Implementation Steps:
+
+Setup: Define .env variables (GOOGLE_API_KEY).
+
+Upload Action (actions.ts):
+
+Handle FormData upload.
+
+Upload to Google.
+
+Poll for ACTIVE state.
+
+Return the fileUri or name.
+
+API Route (route.ts):
+
+Accept messages and fileUri.
+
+Initialize the model with the tools: [{ file_search: {} }] configuration (or equivalent for the specific SDK version).
+
+Pass the fileUri in the history or system instruction to "mount" it to the File Search store.
+
+Stream the text response back to the client.
+
+Frontend:
+
+Clean, modern UI.
+
+Show a "Processing Document..." indicator during the upload/indexing phase.
+
+Render the chat.
+
+Constraint:
+
+Strictly use the File Search abstraction. Do not manually chunk text.
+
+The system prompt must enforce: "Answer only using the provided document context. If unsure, state that the document does not contain the answer."
+
+Create initially a comprehensive ARCHITECTURE.md doc to avoid drifting and remember to refer to this document to get the context of this app and keep this document updated during the development also in the future.
+
+Ultrathink

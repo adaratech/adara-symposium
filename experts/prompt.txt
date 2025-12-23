@@ -1,0 +1,25 @@
+Analyze the attached materials and provide your expert perspective on:
+
+  1. **Core Strengths**: What fundamental principles or approaches here are most sound and worth preserving?
+
+  2. **Hidden Assumptions**: What unstated assumptions underlie this work? Which might be limiting its potential?
+
+  3. **Evolutionary Directions**: What are the 3-5 most promising paths for growth or development? For each, explain:
+     - The opportunity it represents
+     - What it would require
+     - Potential pitfalls to avoid
+
+  4. **Cross-Domain Insights**: What lessons from your field of expertise could illuminate new possibilities here?
+
+  5. **Critical Gaps**: What important considerations appear to be missing or underexplored?
+
+  6. **Synthesis**: If you could recommend one transformative direction, what would it be and why?
+
+Ground your analysis in the specific materials provided, but draw freely on broader principles from your domain of expertise.
+
+
+--
+
+Analyze the attached presentation: "Ara per Esselunga 20251124.pdf" and create the new text for each slide to adapt the presentation for AXA (instead of Esselunga) as a client
+
+Ground your analysis in the specific materials provided, but draw freely on broader principles from your domain of expertise.
